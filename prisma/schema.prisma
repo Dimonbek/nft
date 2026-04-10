@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  telegramId BigInt   @unique
+  username   String?
+  language   String   @default("en")
+  // deals     Deal[]   @relation("UserDeals")
+  createdAt  DateTime @default(now())
+}
+
+model Deal {
+  id              String   @id @default(uuid())
+  type            String   // "buying" or "selling"
+  status          String   @default("PENDING") // PENDING, PAID, NFT_RECEIVED, COMPLETED, CANCELLED
+  itemInfo        String
+  buyerId         String?  // Telegram @username or ID (string representation)
+  buyerTgId       BigInt?  // Actual Telegram ID if known
+  sellerTgId      BigInt   // The user who created the deal
+  sellerWallet    String?  // Where seller wants to receive 95%
+  amount          Float?   // Total amount in TON
+  
+  // Transaction details for verification
+  paymentHash     String?
+  nftHash         String?
+  
+  // creator         User     @relation("UserDeals", fields: [sellerTgId], references: [telegramId])
+  createdAt       DateTime @default(now())
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFT Escrow Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="login-screen" class="screen">
+        <div class="glass-card login-card">
+            <h1>Admin Login</h1>
+            <p>Enter your secret password to manage deals.</p>
+            <input type="password" id="admin-password" placeholder="••••••••">
+            <button id="login-btn">Unlock Dashboard</button>
+        </div>
+    </div>
+
+    <div id="dashboard-screen" class="screen hidden">
+        <nav>
+            <div class="logo">🛡️ NFT Escrow <span>Admin</span></div>
+            <div class="stats">
+                <span id="active-deals-count">0</span> Active Deals
+            </div>
+            <button id="logout-btn">Logout</button>
+        </nav>
+
+        <main>
+            <header>
+                <h2>Transaction Overview</h2>
+                <button id="refresh-btn">🔄 Refresh Data</button>
+            </header>
+
+            <div id="deals-grid" class="grid">
+                <!-- Deals will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
